@@ -1,6 +1,14 @@
-all: build/euclid
 
-build/euclid: src/*.cpp src/*.h build/libspdlog.a
+.PHONY: clean release build spdlog
+
+release: dist/euclid
+build: spdlog build/euclid
+spdlog: build/libspdlog.a
+
+dist/euclid: build
+	cp -vr release build
+
+build/euclid: src/*.cpp src/*.h
 	g++ src/*.cpp -o build/euclid -std=c++2a -Iinclude -Lbuild -lspdlog
 
 build/libspdlog.a:
@@ -16,4 +24,4 @@ build/libspdlog.a:
 	cp -vr extern/spdlog/include/spdlog build/include
 
 clean:
-	rm -rf build/*
+	rm -rf build/* dist/*
